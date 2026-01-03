@@ -1,0 +1,21 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_service_ticket,service.ticket,model_service_ticket,,1,1,1,1
+access_service_diagnosis,service.diagnosis,model_service_diagnosis,,1,1,1,1
+access_service_diagnosis_line,service.diagnosis.line,model_service_diagnosis_line,,1,1,1,1
+access_service_device_component,service.device.component,model_service_device_component,,1,1,1,1
+access_service_diagnosis_line,service.diagnosis.line,model_service_diagnosis_line,,1,1,1,1
+
+
+access_service_device_component_user,service.device.component user,model_service_device_component,base.group_user,1,1,1,1
+
+access_service_diagnosis_line,service.diagnosis.line,model_service_diagnosis_line,,1,1,1,1
+
+access_service_warranty,service.warranty,model_service_warranty,,1,1,1,1
+
+
+
+
+
+access_membership_type_manager,Membership Type Manager,model_membership_type,computer_service.group_manager,1,1,1,1
+access_membership_type_readonly,Membership Type Readonly,model_membership_type,base.group_user,1,0,0,0
+

@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- ACTION -->
+    <record id="action_service_ticket" model="ir.actions.act_window">
+        <field name="name">Service Tickets</field>
+        <field name="res_model">service.ticket</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <!-- TREE VIEW -->
+    <record id="view_service_ticket_tree" model="ir.ui.view">
+        <field name="name">service.ticket.tree</field>
+        <field name="model">service.ticket</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name"/>
+                <field name="customer_id"/>
+                <field name="customer_Phone"/>
+                <field name="customer_Email"/>
+                <field name="device_type"/>
+                <field name="device_serial"/>
+                <field name="state"/>
+            </tree>
+        </field>
+    </record>
+
+
+    <record id="view_service_ticket_form" model="ir.ui.view">
+        <field name="name">service.ticket.form</field>
+        <field name="model">service.ticket</field>
+        <field name="arch" type="xml">
+
+            <form string="Service Ticket">
+
+                <!-- HEADER -->
+                <header>
+
+                    <button name="action_stock_and_purchase"
+                            type="object"
+                            string="Stock / Purchase"
+                            class="btn-primary"
+                            invisible="state != 'diagnosed'"/>
+
+                    <button name="action_create_invoice"
+                            type="object"
+                            string="Create Invoice"
+                            class="btn-success"
+                            invisible="state not in ('in_progress','done')"/>
+
+                    <button name="action_close_ticket"
+                            type="object"
+                            string="Close Ticket"
+                            class="btn-danger"
+                            invisible="state != 'done'"/>
+
+                    <field name="state"
+                           widget="statusbar"
+                           statusbar_visible="draft,received,diagnosed,in_progress,done,closed"/>
+                </header>
+
+                <!-- BODY -->
+                <sheet>
+
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="customer_id"/>
+                            <field name="customer_Phone"/>
+                            <field name="customer_Email"/>
+                            <field name="device_type"/>
+                        </group>
+                        <group>
+                            <field name="device_serial"/>
+                            <field name="invoice_id" readonly="1"/>
+                        </group>
+                    </group>
+
+                    <!-- DIAGNOSIS TAB -->
+                    <notebook>
+                        <page string="Diagnosis">
+                            <field name="diagnosis_ids">
+                                <tree>
+                                    <field name="diagnosis_note"/>
+                                    <field name="service_charge"/>
+                                </tree>
+                            </field>
+                        </page>
+                    </notebook>
+
+                </sheet>
+            </form>
+
+        </field>
+    </record>
+
+     <menuitem id="menu_repair_root" name="Repair Management"/>
+
+    <menuitem
+        id="menu_repair_intake_component"
+        name="Intake_service"
+        parent="menu_repair_root"
+        action="action_service_ticket"/>
+
+
+
+
+
+         <menuitem
+        id="menu_repair_diagnosis"
+        name="service_diagnosis"
+        parent="menu_repair_root"
+        action="action_service_diagnosis"/>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</odoo>

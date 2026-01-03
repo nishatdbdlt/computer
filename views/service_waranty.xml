@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- ACTION -->
+    <record id="action_service_warranty" model="ir.actions.act_window">
+        <field name="name">Warranties</field>
+        <field name="res_model">service.warranty</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <!-- TREE VIEW -->
+    <record id="view_service_warranty_tree" model="ir.ui.view">
+        <field name="name">service.warranty.tree</field>
+        <field name="model">service.warranty</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="ticket_id"/>
+                <field name="product_id"/>
+                <field name="serial_number"/>
+                <field name="warranty_period"/>
+                <field name="warranty_end"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_service_warranty_form" model="ir.ui.view">
+        <field name="name">service.warranty.form</field>
+        <field name="model">service.warranty</field>
+        <field name="arch" type="xml">
+
+            <form string="Service Warranty">
+                <sheet>
+
+                    <group>
+                        <group>
+                            <field name="ticket_id"/>
+                            <field name="product_id"/>
+                        </group>
+                        <group>
+                            <field name="serial_number"/>
+                            <field name="warranty_period"/>
+                            <field name="warranty_end" readonly="1"/>
+                        </group>
+                    </group>
+
+                </sheet>
+            </form>
+
+        </field>
+    </record>
+
+    <menuitem
+        id="menu_repair_diagnosis_waranty"
+        name="waranty"
+        parent="menu_repair_root"
+        action="action_service_warranty"/>
+
+
+
+
+</odoo>

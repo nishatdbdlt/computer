@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- =========================
+         ACTION
+    ========================== -->
+    <record id="action_service_device_component" model="ir.actions.act_window">
+        <field name="name">Device Components</field>
+        <field name="res_model">service.device.component</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <!-- =========================
+         TREE VIEW
+    ========================== -->
+    <record id="view_service_device_component_tree" model="ir.ui.view">
+        <field name="name">service.device.component.tree</field>
+        <field name="model">service.device.component</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="ticket_id"/>
+                <field name="component_type"/>
+                <field name="brand"/>
+                <field name="capacity"/>
+                <field name="serial_number"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- =========================
+         FORM VIEW
+    ========================== -->
+    <record id="view_service_device_component_form" model="ir.ui.view">
+        <field name="name">service.device.component.form</field>
+        <field name="model">service.device.component</field>
+        <field name="arch" type="xml">
+            <form string="Device Component">
+
+                <sheet>
+
+                    <group>
+                        <group>
+                            <field name="ticket_id"/>
+                            <field name="component_type"/>
+                        </group>
+                        <group>
+                            <field name="brand"/>
+                            <field name="capacity"/>
+                        </group>
+                    </group>
+
+                    <group>
+                        <group>
+                            <field name="serial_number"/>
+                        </group>
+                    </group>
+
+                    <group>
+                        <field name="condition_note"/>
+                    </group>
+
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <menuitem
+        id="menu_repair_component"
+        name="component"
+        parent="menu_repair_root"
+        action="action_service_device_component"/>
+
+    <!-- =========================
+         MENU
+    ========================== -->
+
+
+</odoo>
